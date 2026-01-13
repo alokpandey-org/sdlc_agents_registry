@@ -1,0 +1,61 @@
+{
+  "id": "code-agent",
+  "name": "Code Implementation Generator",
+  "version": "1.0.0",
+  "description": "Generates code implementation for user stories using Auggie CLI",
+  "author": "Alok Pandey",
+  "license": "MIT",
+  "type": "generator",
+  "category": "development",
+  "tags": ["code", "implementation", "user-story", "git", "github"],
+  "inputs": {
+    "jiraTicketId": {
+      "type": "string",
+      "required": true,
+      "description": "Jira ticket ID (e.g., PROJ-123)"
+    },
+    "epicId": {
+      "type": "string",
+      "required": true,
+      "description": "Epic ID this story belongs to"
+    },
+    "workspaceRoot": {
+      "type": "string",
+      "required": true,
+      "description": "Root directory of the workspace"
+    },
+    "baseBranch": {
+      "type": "string",
+      "required": false,
+      "default": "main",
+      "description": "Base branch to create feature branch from"
+    }
+  },
+  "outputs": {
+    "branchName": {
+      "type": "string",
+      "description": "Created feature branch name"
+    },
+    "prNumber": {
+      "type": "number",
+      "description": "Pull request number"
+    },
+    "filesChanged": {
+      "type": "array",
+      "description": "List of files changed"
+    },
+    "prUrl": {
+      "type": "string",
+      "description": "Pull request URL"
+    }
+  },
+  "dependencies": [
+    "auggie-cli",
+    "git",
+    "gh",
+    "jq",
+    "curl"
+  ],
+  "timeout": 900,
+  "retries": 2
+}

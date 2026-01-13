@@ -1,0 +1,39 @@
+{
+  "id": "review-agent",
+  "name": "Code Review Agent",
+  "version": "1.0.0",
+  "description": "Reviews code and provides feedback (Coming Soon)",
+  "author": "Alok Pandey",
+  "license": "MIT",
+  "type": "reviewer",
+  "category": "quality",
+  "tags": ["review", "code-review", "quality", "feedback"],
+  "inputs": {
+    "prNumber": {
+      "type": "number",
+      "required": true,
+      "description": "Pull request number"
+    },
+    "workspaceRoot": {
+      "type": "string",
+      "required": true,
+      "description": "Root directory of the workspace"
+    }
+  },
+  "outputs": {
+    "reviewComments": {
+      "type": "array",
+      "description": "List of review comments"
+    },
+    "approved": {
+      "type": "boolean",
+      "description": "Whether the PR is approved"
+    }
+  },
+  "dependencies": [
+    "auggie-cli",
+    "gh"
+  ],
+  "timeout": 300,
+  "retries": 1
+}

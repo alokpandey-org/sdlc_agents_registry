@@ -1,0 +1,60 @@
+{
+  "id": "epic-agent",
+  "name": "Epic and User Stories Generator",
+  "version": "1.0.0",
+  "description": "Generates epic and user stories from Business Requirements Document (BRD) using Auggie CLI",
+  "author": "Alok Pandey",
+  "license": "MIT",
+  "type": "generator",
+  "category": "planning",
+  "tags": ["epic", "user-stories", "jira", "planning", "brd"],
+  "inputs": {
+    "brdPath": {
+      "type": "string",
+      "required": true,
+      "description": "Path to BRD markdown file"
+    },
+    "workspaceRoot": {
+      "type": "string",
+      "required": true,
+      "description": "Root directory of the workspace"
+    },
+    "contextDirs": {
+      "type": "string",
+      "required": false,
+      "description": "Comma-separated list of context directories"
+    },
+    "outputDir": {
+      "type": "string",
+      "required": false,
+      "default": "sdlc-artifacts",
+      "description": "Output directory for generated artifacts"
+    }
+  },
+  "outputs": {
+    "epicId": {
+      "type": "string",
+      "description": "Generated epic ID"
+    },
+    "storyIds": {
+      "type": "array",
+      "description": "Array of generated story IDs"
+    },
+    "epicJson": {
+      "type": "object",
+      "description": "Complete epic JSON object"
+    },
+    "stories": {
+      "type": "array",
+      "description": "Array of story objects"
+    }
+  },
+  "dependencies": [
+    "auggie-cli",
+    "jq",
+    "curl",
+    "bash"
+  ],
+  "timeout": 600,
+  "retries": 3
+}

@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-01-13T00:00:00Z",
+  "repository": "https://github.com/alokpandey-org/agentic-sdlc-agents",
+  "description": "Central registry for all SDLC automation agents",
+  "agents": [
+    {
+      "id": "epic-agent",
+      "name": "Epic and User Stories Generator",
+      "version": "1.0.0",
+      "description": "Generates epic and user stories from BRD",
+      "script": "agents/epic-agent/agent.sh",
+      "config": "agents/epic-agent/config.json",
+      "type": "generator",
+      "category": "planning",
+      "tags": ["epic", "user-stories", "jira", "planning", "brd"],
+      "author": "Alok Pandey",
+      "license": "MIT",
+      "documentation": "agents/epic-agent/README.md",
+      "status": "active"
+    },
+    {
+      "id": "code-agent",
+      "name": "Code Implementation Generator",
+      "version": "1.0.0",
+      "description": "Generates code implementation for user stories",
+      "script": "agents/code-agent/agent.sh",
+      "config": "agents/code-agent/config.json",
+      "type": "generator",
+      "category": "development",
+      "tags": ["code", "implementation", "user-story", "git", "github"],
+      "author": "Alok Pandey",
+      "license": "MIT",
+      "documentation": "agents/code-agent/README.md",
+      "status": "active"
+    },
+    {
+      "id": "test-agent",
+      "name": "Test Generator",
+      "version": "1.0.0",
+      "description": "Generates unit tests for code implementations",
+      "script": "agents/test-agent/agent.sh",
+      "config": "agents/test-agent/config.json",
+      "type": "generator",
+      "category": "testing",
+      "tags": ["tests", "unit-tests", "testing", "quality"],
+      "author": "Alok Pandey",
+      "license": "MIT",
+      "documentation": "agents/test-agent/README.md",
+      "status": "active"
+    },
+    {
+      "id": "review-agent",
+      "name": "Code Review Agent",
+      "version": "1.0.0",
+      "description": "Reviews code and provides feedback",
+      "script": "agents/review-agent/agent.sh",
+      "config": "agents/review-agent/config.json",
+      "type": "reviewer",
+      "category": "quality",
+      "tags": ["review", "code-review", "quality", "feedback"],
+      "author": "Alok Pandey",
+      "license": "MIT",
+      "documentation": "agents/review-agent/README.md",
+      "status": "planned"
+    }
+  ]
+}

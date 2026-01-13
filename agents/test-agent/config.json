@@ -1,0 +1,45 @@
+{
+  "id": "test-agent",
+  "name": "Test Generator",
+  "version": "1.0.0",
+  "description": "Generates unit tests for code implementations using Auggie CLI",
+  "author": "Alok Pandey",
+  "license": "MIT",
+  "type": "generator",
+  "category": "testing",
+  "tags": ["tests", "unit-tests", "testing", "quality"],
+  "inputs": {
+    "jiraTicketId": {
+      "type": "string",
+      "required": true,
+      "description": "Jira ticket ID"
+    },
+    "workspaceRoot": {
+      "type": "string",
+      "required": true,
+      "description": "Root directory of the workspace"
+    },
+    "branchName": {
+      "type": "string",
+      "required": false,
+      "description": "Branch to generate tests for"
+    }
+  },
+  "outputs": {
+    "testsGenerated": {
+      "type": "number",
+      "description": "Number of test files generated"
+    },
+    "testFiles": {
+      "type": "array",
+      "description": "List of generated test files"
+    }
+  },
+  "dependencies": [
+    "auggie-cli",
+    "git",
+    "jq"
+  ],
+  "timeout": 600,
+  "retries": 2
+}
